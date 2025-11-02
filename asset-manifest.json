@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/useref-timer/static/css/main.f855e6bc.css",
+    "main.js": "/useref-timer/static/js/main.5986704d.js",
+    "index.html": "/useref-timer/index.html",
+    "main.f855e6bc.css.map": "/useref-timer/static/css/main.f855e6bc.css.map",
+    "main.5986704d.js.map": "/useref-timer/static/js/main.5986704d.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.f855e6bc.css",
+    "static/js/main.5986704d.js"
+  ]
+}
