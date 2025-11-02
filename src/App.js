@@ -1,25 +1,50 @@
-import logo from './logo.svg';
+import { useState, useEffect, useRef } from 'react';
 import './App.css';
+import StartButton from './components/StartBUtton';
+import Timer from './components/Timer';
 
 function App() {
+  const [seconds, setSeconds] = useState(0);
+  const [isRunning, setIsRunning] = useState(false);
+ const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "light");
+  const intervalRef = useRef(null);
+
+  const toggleTheme = () => {
+    const newTheme = theme === "light" ? "dark" : "light";
+    setTheme(newTheme);
+    localStorage.setItem("theme", newTheme);
+  };
+   useEffect(() => {
+    document.body.className = theme
+  }, [theme]); 
+
+useEffect(() => {
+ if(isRunning){
+  intervalRef.current = setInterval(() => {
+    setSeconds((prevSeconds) => prevSeconds + 1);
+  }, 1000);
+} else{
+  clearInterval(intervalRef.current);
+  intervalRef.current = null;
+}
+return () => clearInterval(intervalRef.current);
+  }, [isRunning])
+
+  const handleToggle = () => {
+    setIsRunning(prevSeconds => !prevSeconds);
+  }
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+  
+     <div className={`${theme}`}>
+      <p>Theme : {theme === "light" ? "Light" : "Dark"}</p>
+      <button onClick={toggleTheme}>Change Theme</button>
+       <Timer seconds ={seconds}/>
+        <StartButton isRunning={isRunning} onToggle={handleToggle}/>
+     </div>
+      
     </div>
-  );
+  )
 }
-
-export default App;
+export default App
